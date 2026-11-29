@@ -1,0 +1,26 @@
+[
+{
+  "directory": "C:/Users/clara/Documents/imac/imac 1/prog/snake/build",
+  "command": "C:\\Winlibs\\mingw64\\bin\\g++.exe  @CMakeFiles\\snake.dir\\includes_CXX.rsp -g -o CMakeFiles\\snake.dir\\src\\main.cpp.obj -c \"C:\\Users\\clara\\Documents\\imac\\imac 1\\prog\\snake\\src\\main.cpp\"",
+  "file": "C:/Users/clara/Documents/imac/imac 1/prog/snake/src/main.cpp",
+  "output": "CMakeFiles/snake.dir/src/main.cpp.obj"
+},
+{
+  "directory": "C:/Users/clara/Documents/imac/imac 1/prog/snake/build",
+  "command": "C:\\Winlibs\\mingw64\\bin\\g++.exe  @CMakeFiles\\snake.dir\\includes_CXX.rsp -g -o CMakeFiles\\snake.dir\\src\\position.cpp.obj -c \"C:\\Users\\clara\\Documents\\imac\\imac 1\\prog\\snake\\src\\position.cpp\"",
+  "file": "C:/Users/clara/Documents/imac/imac 1/prog/snake/src/position.cpp",
+  "output": "CMakeFiles/snake.dir/src/position.cpp.obj"
+},
+{
+  "directory": "C:/Users/clara/Documents/imac/imac 1/prog/snake/build",
+  "command": "C:\\Winlibs\\mingw64\\bin\\g++.exe  @CMakeFiles\\snake.dir\\includes_CXX.rsp -g -o CMakeFiles\\snake.dir\\src\\board.cpp.obj -c \"C:\\Users\\clara\\Documents\\imac\\imac 1\\prog\\snake\\src\\board.cpp\"",
+  "file": "C:/Users/clara/Documents/imac/imac 1/prog/snake/src/board.cpp",
+  "output": "CMakeFiles/snake.dir/src/board.cpp.obj"
+},
+{
+  "directory": "C:/Users/clara/Documents/imac/imac 1/prog/snake/build",
+  "command": "C:\\Winlibs\\mingw64\\bin\\g++.exe  @CMakeFiles\\snake.dir\\includes_CXX.rsp -g -o CMakeFiles\\snake.dir\\src\\snake.cpp.obj -c \"C:\\Users\\clara\\Documents\\imac\\imac 1\\prog\\snake\\src\\snake.cpp\"",
+  "file": "C:/Users/clara/Documents/imac/imac 1/prog/snake/src/snake.cpp",
+  "output": "CMakeFiles/snake.dir/src/snake.cpp.obj"
+}
+]
