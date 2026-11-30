@@ -1,5 +1,0 @@
-C:/Users/clara/Documents/imac/imac 1/prog/snake/build/CMakeFiles/snake.dir
-C:/Users/clara/Documents/imac/imac 1/prog/snake/build/CMakeFiles/edit_cache.dir
-C:/Users/clara/Documents/imac/imac 1/prog/snake/build/CMakeFiles/rebuild_cache.dir
-C:/Users/clara/Documents/imac/imac 1/prog/snake/build/_deps/terminal_ctrl-build/CMakeFiles/edit_cache.dir
-C:/Users/clara/Documents/imac/imac 1/prog/snake/build/_deps/terminal_ctrl-build/CMakeFiles/rebuild_cache.dir

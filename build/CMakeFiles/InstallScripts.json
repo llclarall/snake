@@ -1,8 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"C:/Users/clara/Documents/imac/imac 1/prog/snake/build/cmake_install.cmake",
-		"C:/Users/clara/Documents/imac/imac 1/prog/snake/build/_deps/terminal_ctrl-build/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

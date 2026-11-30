@@ -1,0 +1,6 @@
+# Dossier de compilation CMake
+build/
+
+# Dossiers de configuration d'éditeur (VS Code, CLion...)
+.vscode/
+.idea/
