@@ -17,7 +17,8 @@ add_executable(
     snake src/main.cpp
     src/position.cpp
     src/board.cpp
-    src/snake.cpp)
+    src/snake.cpp
+    src/game.cpp)
 target_compile_features(snake PRIVATE cxx_std_20)
 
 # terminal_ctrl
