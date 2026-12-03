@@ -25,8 +25,8 @@ int main() {
     // Cache le curseur pour éviter les clignotements pendant le redessin.
     terminal_ctrl::set_cursor_visibility(false);
 
-    Board board {20, 15};
-    
+    Board board = show_start_menu();
+
     Position start_pos {board.width / 2, board.height / 2};
     Snake snake = create_snake(start_pos, initial_length);
     Position food = spawn_food(board, snake);

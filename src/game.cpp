@@ -23,7 +23,7 @@ Position spawn_food(Board& board, const Snake& snake) {
     do {
         food_pos.x = x_dist(gen);
         food_pos.y = y_dist(gen);
-    } while (is_on_snake(food_pos, snake));
+    } while (is_on_snake(food_pos, snake) || is_wall(food_pos, board));
 
     return food_pos;
 }
@@ -47,4 +47,28 @@ void draw(Board& board, const Snake& snake, const Position& food) {
         }
         std::cout << "\n";
     }
+}
+
+Board show_start_menu() {
+    int choice {0};
+    std::cout << "=== SNAKE ===\n";
+    std::cout << "1. Petit (15x15)\n";
+    std::cout << "2. Moyen (20x20)\n";
+    std::cout << "3. Grand (30x20)\n";
+
+    // Boucle de vérification : redemande tant que ce n'est pas 1, 2 ou 3
+    while (true) {
+        std::cout << "Votre choix : ";
+        if (std::cin >> choice && choice >= 1 && choice <= 3) {
+            break; // Saisie valide, on sort de la boucle
+        }
+        // Si l'utilisateur a tapé des lettres ou un mauvais chiffre :
+        std::cin.clear(); // Répare std::cin
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Vide le clavier
+        std::cout << "Choix invalide. Reessayez.\n";
+    }
+
+    if (choice == 1) return Board {15, 15};
+    if (choice == 2) return Board {20, 20};
+    return Board {30, 20};
 }
