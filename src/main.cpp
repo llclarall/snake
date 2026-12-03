@@ -1,4 +1,5 @@
 #include <chrono>
+#include <algorithm>
 #include <iostream>
 #include <thread>
 
@@ -11,6 +12,11 @@
 
 
 int main() {
+    constexpr int initial_length {3};
+    constexpr auto initial_delay = std::chrono::milliseconds{150};
+    constexpr auto minimum_delay = std::chrono::milliseconds{60};
+    constexpr auto speedup_per_segment = std::chrono::milliseconds{5};
+
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
     terminal_ctrl::RawModeGuard raw_mode {};
@@ -22,18 +28,12 @@ int main() {
     Board board {20, 15};
     
     Position start_pos {board.width / 2, board.height / 2};
-    Snake snake = create_snake(start_pos, 3);
+    Snake snake = create_snake(start_pos, initial_length);
     Position food = spawn_food(board, snake);
 
     bool running {true};
 
     while (running) {
-        // Efface l'écran et replace le curseur en haut à gauche
-        terminal_ctrl::clear_screen();
-        terminal_ctrl::set_cursor_position(1, 1);
-
-        std::cout << "Snake template\n";
-        std::cout << "Appuyez sur Echap pour quitter\n";
 
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
@@ -66,8 +66,10 @@ int main() {
 
         draw(board, snake, food);
 
-        // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        // adjusts the delay based on the snake's length to increase speed as it grows
+        const int growth = static_cast<int>(snake.body.size()) - initial_length;
+        const auto delay = std::max(minimum_delay, initial_delay - speedup_per_segment * growth);
+        std::this_thread::sleep_for(delay);
     }
 
     terminal_ctrl::restore_default_attributes();
