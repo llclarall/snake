@@ -3,6 +3,7 @@
 #include <random>
 #include <limits>
 #include <terminal_ctrl.hpp>
+#include <fstream>
 
 bool is_on_snake(const Position& pos, const Snake& snake) {
     for (const auto& segment : snake.body) {
@@ -28,9 +29,10 @@ Position spawn_food(Board& board, const Snake& snake) {
     return food_pos;
 }
 
-void draw(Board& board, const Snake& snake, const Position& food) {
+void draw(Board& board, const Snake& snake, const Position& food, int high_score) {
     // Clear the terminal
     std::cout << "\033[2J\033[1;1H";
+    std::cout << "Score : " << snake.score << "  |  Meilleur score : " << high_score << "\n";
 
     for (int y = 0; y < board.height; ++y) {
         for (int x = 0; x < board.width; ++x) {
@@ -71,4 +73,22 @@ Board show_start_menu() {
     if (choice == 1) return Board {15, 15};
     if (choice == 2) return Board {20, 20};
     return Board {30, 20};
+}
+
+int load_high_score() {
+    std::ifstream file("high_score.txt");
+    int high_score = 0;
+    if (file.is_open()) {
+        file >> high_score;
+        file.close();
+    }
+    return high_score;
+}
+
+void save_high_score(int score) {
+    std::ofstream file("high_score.txt");
+    if (file.is_open()) {
+        file << score;
+        file.close();
+    }
 }

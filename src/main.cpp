@@ -13,7 +13,7 @@
 
 int main() {
     constexpr int initial_length {3};
-    constexpr auto initial_delay = std::chrono::milliseconds{150};
+    constexpr auto initial_delay = std::chrono::milliseconds{170};
     constexpr auto minimum_delay = std::chrono::milliseconds{60};
     constexpr auto speedup_per_segment = std::chrono::milliseconds{5};
 
@@ -32,6 +32,9 @@ int main() {
     Position food = spawn_food(board, snake);
 
     bool running {true};
+
+    int high_score = load_high_score();
+    int previous_high_score = high_score;
 
     while (running) {
 
@@ -57,6 +60,9 @@ int main() {
 
         if (will_eat) {
             snake.score += 10;
+            if (snake.score > high_score) {
+                high_score = snake.score;
+            }
             food = spawn_food(board, snake);
         }
 
@@ -64,13 +70,14 @@ int main() {
             running = false;
         }
 
-        draw(board, snake, food);
+        draw(board, snake, food, high_score);
 
         // adjusts the delay based on the snake's length to increase speed as it grows
         const int growth = static_cast<int>(snake.body.size()) - initial_length;
         const auto delay = std::max(minimum_delay, initial_delay - speedup_per_segment * growth);
         std::this_thread::sleep_for(delay);
     }
+
 
     terminal_ctrl::restore_default_attributes();
     // Restaure le curseur et efface l'écran avant de quitter
@@ -79,6 +86,13 @@ int main() {
 
     std::cout << "Game Over !\n";
     std::cout << "Score final : " << snake.score << "\n";
+
+    if (snake.score > previous_high_score) {
+        std::cout << "Nouveau meilleur score !\n";
+        save_high_score(snake.score);
+    } else {
+        std::cout << "Meilleur score : " << high_score << "\n";
+    }
 
     return 0;
 }
