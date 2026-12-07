@@ -37,8 +37,10 @@ void draw(Board& board, const Snake& snake, const Position& food, int high_score
     for (int y = 0; y < board.height; ++y) {
         for (int x = 0; x < board.width; ++x) {
             Position pos{x, y};
-            if (is_on_snake(pos, snake)) {
-                std::cout << "O"; // Snake body
+            if (pos == snake.body[0]) {
+                std::cout << "O"; // Snake head
+            } else if (is_on_snake(pos, snake)) {
+                std::cout << "o"; // Snake body
             } else if (pos == food) {
                 std::cout << "*"; // Food
             } else if (is_wall(pos, board)) {
@@ -52,27 +54,54 @@ void draw(Board& board, const Snake& snake, const Position& food, int high_score
 }
 
 Board show_start_menu() {
-    int choice {0};
+    int size_choice {0};
     std::cout << "=== SNAKE ===\n";
     std::cout << "1. Petit (15x15)\n";
     std::cout << "2. Moyen (20x20)\n";
     std::cout << "3. Grand (30x20)\n";
 
-    // Boucle de vérification : redemande tant que ce n'est pas 1, 2 ou 3
+    // loop until a valid size choice is made
     while (true) {
         std::cout << "Votre choix : ";
-        if (std::cin >> choice && choice >= 1 && choice <= 3) {
-            break; // Saisie valide, on sort de la boucle
+        if (std::cin >> size_choice && size_choice >= 1 && size_choice <= 3) {
+            break; 
         }
-        // Si l'utilisateur a tapé des lettres ou un mauvais chiffre :
-        std::cin.clear(); // Répare std::cin
+        std::cin.clear(); 
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Vide le clavier
         std::cout << "Choix invalide. Reessayez.\n";
     }
 
-    if (choice == 1) return Board {15, 15};
-    if (choice == 2) return Board {20, 20};
-    return Board {30, 20};
+    int width {20};
+    int height {20};
+    if (size_choice == 1) {
+        width = 15;
+        height = 15;
+    } else if (size_choice == 2) {
+        width = 20;
+        height = 20;
+    } else {
+        width = 30;
+        height = 20;
+    }
+
+    // loop until a valid level choice is made
+    int level_choice {0};
+    std::cout << "=== NIVEAU ===\n";
+    std::cout << "1. Facile\n";
+    std::cout << "2. Moyen\n";
+    std::cout << "3. Difficile\n";
+
+    while (true) {
+        std::cout << "Votre choix : ";
+        if (std::cin >> level_choice && level_choice >= 1 && level_choice <= 3) {
+            break;
+        }
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Choix invalide. Reessayez.\n";
+    }
+
+    return create_board(width, height, level_choice); // creates a board with the chosen level
 }
 
 int load_high_score() {

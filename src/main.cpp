@@ -13,7 +13,7 @@
 
 int main() {
     constexpr int initial_length {3};
-    constexpr auto initial_delay = std::chrono::milliseconds{170};
+    constexpr auto initial_delay = std::chrono::milliseconds{200};
     constexpr auto minimum_delay = std::chrono::milliseconds{60};
     constexpr auto speedup_per_segment = std::chrono::milliseconds{5};
 
